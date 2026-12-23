@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pilotcheck"
+version = "0.1.0"
+description = "PilotCheck — pre-launch RAG/Agent evaluation workbench (RAG/Agent 上岗体检台)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "pilotcheck contributors" }]
+keywords = ["rag", "agent", "evaluation", "llm", "guardrails", "mcp"]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+pilotcheck = "pilotcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

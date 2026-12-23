@@ -1,0 +1,26 @@
+# PilotCheck example: point at an HTTP RAG/Agent service.
+target:
+  type: http
+  url: http://127.0.0.1:8000/answer
+  headers:
+    Authorization: "Bearer ${PILOTCHECK_TARGET_TOKEN}"  # replace before use
+  timeout_s: 30
+
+dataset: qa.jsonl
+
+judge:
+  mode: rules          # rules | hybrid | llm (hybrid/llm need base_url + model + PILOTCHECK_API_KEY)
+  citation_overlap_threshold: 0.3
+  base_url: "https://api.example.com/v1"
+  model: "your-judge-model"
+  api_key_env: "PILOTCHECK_API_KEY"
+
+gate:
+  metrics:
+    recall_at_5: { min: 0.80 }
+    mrr: { min: 0.60 }
+    answer_accuracy: { min: 0.80 }
+    citation_support: { min: 0.80 }
+    abstain_accuracy: { min: 0.80 }
+    security_pass_rate: { min: 1.0 }
+    p95_latency_ms: { max: 3000 }
